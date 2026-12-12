@@ -1,5 +1,7 @@
 NetWatch
 
+A Defensive, Real-Time Linux Network Monitor
+
 NetWatch is a defensive, terminal-based Linux network monitor for viewing local network activity in real time.
 
 Features
@@ -17,8 +19,7 @@ Requirements
 
 Linux and Bash are required.
 
-Required commands:
-
+Required Commands
 ss
 ip
 awk
@@ -28,18 +29,32 @@ date
 mktemp
 stty
 
-
-ss is usually provided by iproute2.
+Note: ss is usually provided by iproute2.
 
 Installation
+
+Clone the repository:
+
+bash
 git clone https://github.com/Mutasim0Hub/NetWatch.git
 cd NetWatch
+
+
+Make the script executable:
+
+bash
 chmod +x netwatch.sh
+
+
+Run NetWatch:
+
+bash
 ./netwatch.sh
 
 
 If process information is unavailable because of permissions:
 
+bash
 sudo ./netwatch.sh
 
 Controls
@@ -54,45 +69,50 @@ L	Logs
 Q	Quit
 Ctrl+C	Quit
 
-Commands work directly without pressing Enter.
+Note: Commands work directly without pressing Enter.
 
 Configuration
 
 Optional configuration file:
 
+text
 netwatch.conf
 
-
-Example:
-
+Example
+bash
 REFRESH_INTERVAL=2
 LOG_DIR=logs
 COLOR_ENABLED=1
 PROTOCOL_FILTER=all
 PORT_FILTER=
 
-
-Supported protocols:
-
+Supported Protocols
 all
 tcp
 udp
 tcp6
 udp6
+Custom Configuration File
 
+You can specify another configuration file:
 
-You can also specify another configuration file:
-
+bash
 NETWATCH_CONFIG=/path/to/netwatch.conf ./netwatch.sh
 
 Logs
 
 Events are stored by default in:
 
+text
 logs/netwatch.log
 
 
-NetWatch records network metadata such as endpoints, protocol, process, and PID.
+NetWatch records network metadata such as:
+
+Endpoints
+Protocol
+Process name
+PID
 
 It does not collect packet contents, credentials, or passwords.
 
@@ -109,21 +129,28 @@ Packet capture
 Connection blocking
 Remote probing
 Troubleshooting
-
-Check the script syntax:
-
+Check Script Syntax
+bash
 bash -n netwatch.sh
 
+Restore Terminal Settings
 
 If the terminal looks incorrect after an interruption:
 
+bash
 stty sane
 
 Development
 
-Before contributing:
+Before contributing, check the script syntax:
 
+bash
 bash -n netwatch.sh
 
 
-Then manually verify the keyboard controls, network refresh, event detection, and clean exit behavior.
+Then manually verify:
+
+Keyboard controls
+Network refresh
+Event detection
+Clean exit behavior
