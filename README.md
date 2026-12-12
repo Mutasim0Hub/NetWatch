@@ -1,30 +1,28 @@
-NetWatch
 
-<p align="center">
-<strong>A Defensive, Real-Time Linux Network Monitor</strong>
-</p>
+# NetWatch
 
-<p align="center">
-A defensive, terminal-based Linux network monitor for viewing local network activity in real time.
-</p>
+NetWatch is a defensive, terminal-based Linux network monitoring tool for viewing local network activity in real time. It is designed to provide visibility into TCP/UDP connections, listening ports, network interfaces, and detected network events through an interactive terminal interface.
 
-Features
-Live terminal monitoring without screen duplication or flickering.
-TCP/UDP connections and listening ports.
-Network interfaces and local IPv4/IPv6 addresses.
-Detects new and closed connections and ports.
-Shows process names and PIDs when available.
-Protocol and port filtering.
-Configurable refresh interval.
-Recent events and persistent logs.
-Interactive keyboard controls.
-Clean terminal restoration on exit.
-Requirements
+## Features
+
+- Live terminal monitoring without screen duplication or flickering
+- Monitoring of TCP/UDP connections and listening ports
+- Display of network interfaces and local IPv4/IPv6 addresses
+- Detection of new and closed connections and ports
+- Display of process names and PIDs when available
+- Protocol and port filtering
+- Configurable refresh interval
+- Recent network events and persistent logs
+- Interactive keyboard controls
+- Clean terminal restoration on exit
+
+## Requirements
 
 Linux and Bash are required.
 
-Required Commands
-text
+Required system commands:
+
+```bash
 ss
 ip
 awk
@@ -33,135 +31,156 @@ sort
 date
 mktemp
 stty
+```
 
+**Note:** The `ss` command is usually provided by the `iproute2` package.
 
-Note: ss is usually provided by iproute2.
+## Installation
 
-Installation
-
-Clone the repository:
-
-bash
+```bash
 git clone https://github.com/Mutasim0Hub/NetWatch.git
 cd NetWatch
-
-
-Make the script executable:
-
-bash
 chmod +x netwatch.sh
+```
 
+## Usage
 
 Run NetWatch:
 
-bash
+```bash
 ./netwatch.sh
+```
 
+If process information is unavailable because of permission restrictions, run it with elevated privileges:
 
-If process information is unavailable because of permissions:
-
-bash
+```bash
 sudo ./netwatch.sh
+```
 
-Controls
-Key	Action
-M	Monitor
-C	Connections
-P	Listening ports
-I	Interfaces
-F	Filters
-R	Refresh interval
-L	Logs
-Q	Quit
-Ctrl+C	Quit
+## Keyboard Controls
 
-Note: Commands work directly without pressing Enter.
+NetWatch provides an interactive terminal interface with the following keyboard shortcuts:
 
-Configuration
+| Key | Action |
+|-----|--------|
+| M | Monitor |
+| C | Connections |
+| P | Listening ports |
+| I | Interfaces |
+| F | Filters |
+| R | Refresh interval |
+| L | Logs |
+| Q | Quit |
+| Ctrl+C | Quit |
 
-Optional configuration file:
+**Note:** Keyboard commands work directly without pressing Enter.
 
-text
+## Configuration
+
+NetWatch supports an optional configuration file:
+
+```text
 netwatch.conf
+```
 
-Example
-bash
+Example configuration:
+
+```bash
 REFRESH_INTERVAL=2
 LOG_DIR=logs
 COLOR_ENABLED=1
 PROTOCOL_FILTER=all
 PORT_FILTER=
+```
 
-Supported Protocols
-Protocol	Description
-all	All supported protocols
-tcp	TCP
-udp	UDP
-tcp6	IPv6 TCP
-udp6	IPv6 UDP
-Custom Configuration File
+### Supported Protocols
 
-You can specify another configuration file:
+- `all`
+- `tcp`
+- `udp`
+- `tcp6`
+- `udp6`
 
-bash
+You can also specify a custom configuration file using the `NETWATCH_CONFIG` environment variable:
+
+```bash
 NETWATCH_CONFIG=/path/to/netwatch.conf ./netwatch.sh
+```
 
-Logs
+## Logs
 
-Events are stored by default in:
+Network events are stored by default in:
 
-text
+```text
 logs/netwatch.log
+```
 
+NetWatch records network metadata, including:
 
-NetWatch records network metadata such as:
+- Endpoints
+- Protocol
+- Process name
+- PID
 
-Endpoints
-Protocol
-Process name
-PID
+**Privacy Note:** NetWatch does not collect packet contents, credentials, or passwords.
 
-It does not collect packet contents, credentials, or passwords.
-
-Security
+## Security Notes
 
 NetWatch is designed for defensive monitoring of the local machine.
 
 It does not perform:
 
-Remote scanning
-Packet injection
-Credential collection
-Packet capture
-Connection blocking
-Remote probing
-Troubleshooting
-Check Script Syntax
-bash
+- Remote scanning
+- Packet injection
+- Credential collection
+- Packet capture
+- Connection blocking
+- Remote probing
+
+## Troubleshooting
+
+Check the script syntax:
+
+```bash
 bash -n netwatch.sh
+```
 
-Restore Terminal Settings
+If the terminal looks incorrect after an interruption, restore the terminal settings:
 
-If the terminal looks incorrect after an interruption:
-
-bash
+```bash
 stty sane
+```
 
-Development
+If process information is unavailable, try running NetWatch with elevated permissions:
+
+```bash
+sudo ./netwatch.sh
+```
+
+## Development
 
 Before contributing, check the script syntax:
 
-bash
+```bash
 bash -n netwatch.sh
+```
 
+Then manually verify the following:
 
-Then manually verify:
+- Keyboard controls
+- Network refresh
+- Event detection
+- Clean exit behavior
 
-Keyboard controls
-Network refresh
-Event detection
-Clean exit behavior
+## Project Status
 
-<p align="center">
-<strong>NetWatch</strong>
-</p>
+- Real-time local network monitoring
+- TCP/UDP connection and listening port monitoring
+- Network interface and IP address display
+- Network event detection
+- Process and PID identification when available
+- Protocol and port filtering
+- Configurable refresh intervals
+- Persistent event logging
+- Interactive terminal controls
+- Safe terminal restoration on exit
