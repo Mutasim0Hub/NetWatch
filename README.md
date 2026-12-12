@@ -1,8 +1,12 @@
 NetWatch
 
-A Defensive, Real-Time Linux Network Monitor
+<p align="center">
+<strong>A Defensive, Real-Time Linux Network Monitor</strong>
+</p>
 
-NetWatch is a defensive, terminal-based Linux network monitor for viewing local network activity in real time.
+<p align="center">
+A defensive, terminal-based Linux network monitor for viewing local network activity in real time.
+</p>
 
 Features
 Live terminal monitoring without screen duplication or flickering.
@@ -20,6 +24,7 @@ Requirements
 Linux and Bash are required.
 
 Required Commands
+text
 ss
 ip
 awk
@@ -28,6 +33,7 @@ sort
 date
 mktemp
 stty
+
 
 Note: ss is usually provided by iproute2.
 
@@ -87,11 +93,12 @@ PROTOCOL_FILTER=all
 PORT_FILTER=
 
 Supported Protocols
-all
-tcp
-udp
-tcp6
-udp6
+Protocol	Description
+all	All supported protocols
+tcp	TCP
+udp	UDP
+tcp6	IPv6 TCP
+udp6	IPv6 UDP
 Custom Configuration File
 
 You can specify another configuration file:
@@ -154,3 +161,7 @@ Keyboard controls
 Network refresh
 Event detection
 Clean exit behavior
+
+<p align="center">
+<strong>NetWatch</strong>
+</p>
